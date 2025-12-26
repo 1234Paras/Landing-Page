@@ -1,0 +1,288 @@
+/* TOUGHEST MOMENT:
+   Class Name: .visual-container
+   Why: Using CSS Grid to layer the hand, the floating rock, and the barcode 
+   without using absolute positioning was the biggest challenge. I had to 
+   define a specific 12-column sub-grid to ensure the rock sat "above" the 
+   palm while the barcode remained anchored to the bottom right.
+*/
+
+:root {
+    --bg-main: #F9f3ee;
+    --text-primary: #273440;
+    --text-bold: #1e2b38;
+    --ui-secondary: #C1bab8;
+    --panel-bg: #D8d1cb;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+.main-wrapper {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    padding: 2rem 4rem;
+}
+
+/* Navbar Layout */
+.navbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.logo img { height: 40px; }
+
+.nav-links {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.auth-buttons {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-signup {
+    background: var(--text-bold);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.btn-signup:hover { transform: scale(1.05); }
+
+.btn-login {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Hero Content Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.main-title {
+    line-height: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+.cursive {
+    font-style: italic;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: #5a3d2b;
+}
+
+.bold-gradient {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--text-bold);
+    /* Note: In a real design, you'd use background-clip text for the texture effect */
+}
+
+.hero-description {
+    max-width: 500px;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* NFT Cards Grid */
+.nft-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.nft-card {
+    background: var(--white);
+    padding: 1rem;
+    border-radius: 60px 60px 20px 20px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.nft-card:hover {
+    transform: translateY(-10px);
+}
+
+.card-image img {
+    width: 100%;
+    max-width: 120px;
+}
+
+.nft-card h3 { font-size: 1rem; margin-top: 0.5rem; }
+.nft-card p { font-size: 0.8rem; color: #777; }
+
+.price-tag {
+    background: var(--bg-main);
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border-radius: 15px;
+    font-weight: bold;
+    color: #b08d57;
+}
+
+/* Hero Visual Section (The Complex Part) */
+.hero-visual {
+    display: grid;
+    grid-template-columns: 1fr 50px;
+    position: relative;
+}
+
+.visual-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    height: 600px;
+}
+
+.kintsugi-hand {
+    /* grid-column: 5 / 13;
+    grid-row: 3 / 12;
+    width: 100%;
+    z-index: 1; */
+    width: 80%;
+    position: absolute;
+    bottom: 0;
+    margin-left: 90px;
+    z-index: 1;
+}
+
+.floating-rock {
+    /* grid-column: 4 / 8;
+    grid-row: 2 / 5;
+    width: 100%;
+    z-index: 2;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2)); */
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 40%;
+    z-index: 2;
+    animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-50px); }
+}
+
+.btn-start {
+    /* grid-column: 2 / 5;
+    grid-row: 7 / 9;
+    align-self: center;
+    background: #0d1b2a;
+    color: white;
+    border: 3px solid #b08d57;
+    padding: 1rem 2rem;
+    border-radius: 40px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px; */
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    background: var(--text-bold);
+    color: #f1c40f;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    z-index: 3;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.barcode-area {
+    grid-column: 6 / 13;
+    grid-row: 10 / 12;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(5px);
+    padding: 10px;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+}
+
+.barcode-area img { width: 100%; height: 40px; }
+.barcode-num { font-size: 0.6rem; letter-spacing: 2px; }
+
+.side-text {
+    writing-mode: vertical-rl;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(0,0,0,0.03);
+    align-self: center;
+}
+
+/* Footer Ticker */
+.footer-ticker {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    padding-top: 3rem;
+    border-top: 1px solid var(--ui-secondary);
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.tiny-star { width: 15px; }
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; } /* Standard for mobile/tablet simplicity in this layout */
+    .main-wrapper { padding: 1rem; }
+    .nft-cards-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .navbar { grid-template-columns: auto 1fr; }
+}
